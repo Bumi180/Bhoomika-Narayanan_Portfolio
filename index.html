@@ -30,9 +30,8 @@ body.s #m{top:14px}body.s #m i{transform:translateY(-8px)}body.s #m i+i{transfor
 body.o #m i{transform:rotate(45deg)}body.o #m i+i{transform:rotate(-45deg)}
 #menu{position:fixed;inset:0;z-index:8;background:var(--bg);padding:80px 16px;font-size:clamp(44px,8vw,110px);font-weight:500;letter-spacing:-.04em;display:none;flex-direction:column}
 body.o #menu{display:flex}
-#work{display:grid;grid-template-columns:repeat(12,1fr);gap:14vh 16px;padding-top:80px}
-.c{grid-column:1/span 7;display:block}
-.c:nth-child(even){grid-column:8/span 5;margin-top:20vh}
+#work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 16px;padding-top:80px}
+.c{display:block}
 .c img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:opacity .3s}
 .c:hover img{opacity:.85}
 .c span{display:flex;justify-content:space-between;padding-bottom:10px}
@@ -50,9 +49,9 @@ body.case #d{display:block}body.case .hero,body.case #work,body.case #index{disp
 #d section{display:grid;grid-template-columns:1fr 2fr;gap:16px;padding:48px 0;border-top:1px solid var(--line)}
 #d h3{font-weight:500;font-size:18px}#d section p{max-width:52ch;font-size:clamp(18px,1.8vw,24px);line-height:1.35}
 .back{text-decoration:underline}
-@media(max-width:720px){#d section{grid-template-columns:1fr}h1{font-size:14vw;white-space:normal;line-height:1;padding-top:44px}.mid{grid-template-columns:1fr;gap:20px}.c,.c:nth-child(even){grid-column:1/-1;margin:0}#work{gap:40px}.r{grid-template-columns:1fr auto}.r span:nth-child(3),.r span:nth-child(4){display:none}#m{top:auto;bottom:70px}body.s #m{top:8px;bottom:auto}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;padding:32px;background:#0c0b0e;margin-bottom:24px}
+@media(max-width:720px){#d section{grid-template-columns:1fr}h1{font-size:14vw;white-space:normal;line-height:1;padding-top:44px}.mid{grid-template-columns:1fr;gap:20px}#work{grid-template-columns:1fr;gap:40px}.r{grid-template-columns:1fr auto}.r span:nth-child(3),.r span:nth-child(4){display:none}#m{top:auto;bottom:70px}body.s #m{top:8px;bottom:auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -72,7 +71,8 @@ body.case #d{display:block}body.case .hero,body.case #work,body.case #index{disp
 <script>
 // name, year, one line, images (first is the cover)
 const P=[
-['Saaya','Concept','A calm app for meditation, breathing, walking and yoga.',['']],
+['Saaya','Concept','A calm app for meditation, breathing, walking and yoga.',['saaya-cover.jpg']],
+['Shelf','Concept','A food app that helps students cook what they have before it goes bad.',['shelf-cover.jpg']],
 ['BRU Coffee','','A filter coffee rebrand built around a Kolam mark. School project.',['bru-kit.jpg','bru-shelf.jpg','bru-kolam.jpg','bru-social.jpg','bru-web.jpg']],
 ['Mithai Chills','','Indian sweet shop flavours, served cold.',['mc-tubs.jpg','mc-sketches.jpg','mc-logo.jpg','mc-box.jpg','mc-hands.jpg']],
 ['Vicaram Studio','2024–now','Art direction and illustration for retellings of Hindu sacred stories.',['vicaram-dhruva.png','vicaram-gold.jpg','vicaram-lotus.png']],
@@ -86,7 +86,6 @@ const P=[
 ['Tea and Ayurveda pages','','Web page layouts.',['Tea Basics.png','Ayurveda.png']]];
 // case studies: [type, tools, [heading, text]...]
 const CS={
-'Saaya':['Concept app','Figma',['Overview','Saaya means shade. A calm app for meditation, breathing, walking and yoga. All data shown is sample data.'],['The flow','31 screens: onboarding, home, mood check, four activities, weekly and monthly progress, and settings.'],['Look and feel','Glossy black, jewel-toned gradients, white pill buttons and light Inter type. One colour per activity on home.']],
 'BRU Coffee':['School project: identity, packaging, web and retail','',['Overview','A rebrand of BRU instant coffee, rooted in the Tamil filter coffee ritual I grew up around.'],['The problem','BRU sat in a far corner at $10.99 while Nescafé held the centre at $5.99. People recognise the design but cannot find it.'],['Exploration','I sketched loops, flowers and letters until the Kolam, a South Indian threshold drawing, became a mark shaped like a chicory flower.'],['The system','The BRU Kit packs a brass filter, davara and tumbler with coffee. Add, pour, wait runs across social, web and store.']],
 'Mithai Chills':['Brand identity and packaging','',['Overview','Indian sweet shop flavours, served cold: jalebi, pistachio, rose milk and saffron.'],['Exploration','Four logo directions drawn by hand. The soft-serve swirl in a cup won.'],['The system','Hot pink, orange and teal across tubs, carrier box, cups, bags and napkins.']],
 'Vicaram Studio':['Art direction and illustration','Adobe Fresco',['Overview','A collaborative project retelling Hindu sacred stories for contemporary audiences.'],['My role','I advise on colour palettes, themes and art direction, and illustrate for video and audiobook content in production.'],['Where it is','Live as an audio podcast on Spotify, with a YouTube channel on the way.']],
@@ -95,8 +94,7 @@ const CS={
 'Co-operators onboarding':['UX/UI design jam','Figma',['Overview','A sprint ending in a three-minute pitch.'],['The problem','New home and auto clients did not get a consistent, timely or complete welcome.'],['The solution','The first 48 hours: a welcome email, two-factor sign-in, a 60 second walkthrough and a chatbot, each with measurable indicators.']],
 'Student budgeting app':['UI/UX exercise','',['Overview','For students budgeting on OSAP, family money and part-time pay.'],['Process','Eight rushed ideas, then a storyboard of three problems and fixes.'],['Screens','Know what is yours, make your money last, plan for the unexpected.']]};
 const $=i=>document.getElementById(i),B=document.body,d=$('d'),m=$('m');
-const u=f=>f.startsWith('data:')?f:encodeURI(f);
-P[0][3]=['saaya-cover.jpg'];
+const u=f=>encodeURI(f);
 const shot=n=>'saaya-'+String(n).padStart(2,'0')+'.jpg';
 const gallery=()=>'<p style="text-align:center;margin:32px 0;font-size:24px"><a class="back" target="_blank" rel="noopener" href="https://www.figma.com/proto/NTYZNcCtP7jeyvVfdwVo8f?node-id=3-1025&starting-point-node-id=3-1025">Click here to view prototype ↗</a></p><div class="shots">'+Array.from({length:31},(_,i)=>`<img style="background:none;margin:0" alt="Saaya screen ${i+1}" src="${shot(i+1)}" loading="lazy">`).join('')+'</div>';
 const row=(...ids)=>ids.map(i=>`<img alt="Saaya screen" src="${shot(i)}" style="display:inline-block;width:31%;margin:20px 1% 0 0;background:none">`).join('');
@@ -122,13 +120,34 @@ CS.Saaya=['Self-initiated concept app · all data is sample data','Figma',
 ['Accessibility','White on near-black gives strong contrast. Main buttons are 58px tall. Still to check: small faded text, contrast on the coloured cards, screen reader labels and reduced motion.'],
 ['What to test next','Ask five students to start a breathing session, find their weekly minutes and choose an activity when feeling tired.<br><br>Watch for hesitation, and ask whether the dark style feels calm or heavy. Testing has not been done yet.'],
 ['Next steps','Real motion for the breathing rings, audio guidance, onboarding that shapes home, empty states, and a light mode.']];
+const pics=(...ids)=>ids.map(i=>`<img alt="Shelf screen ${i}" src="shelf-${String(i).padStart(2,'0')}.jpg" loading="lazy" style="display:inline-block;width:31%;margin:20px 1% 0 0;background:none">`).join('');
+const shelfGallery=()=>'<p style="text-align:center;margin:32px 0;font-size:24px"><a class="back" target="_blank" rel="noopener" href="https://www.figma.com/proto/Tn2z1cjVPxpvK6sLpDNIJv?node-id=1-2&starting-point-node-id=1-2">Click here to view prototype ↗</a></p><div class="shots">'+Array.from({length:38},(_,i)=>`<img style="background:none;margin:0" alt="Shelf screen ${i+1}" src="shelf-${String(i+1).padStart(2,'0')}.jpg" loading="lazy">`).join('')+'</div>';
+CS.Shelf=['Self-initiated concept app · all data is sample data','Figma',
+['Overview','Shelf is a mobile concept that helps students use their food before it goes bad. You add your groceries, it shows what to eat first and suggests something to cook with it.<br><br>Scope: 38 screens, a clickable prototype and a visual system built around food photography.'],
+['The challenge','Food gets bought with good intentions, then pushed to the back of the fridge. With classes, shifts and roommates, it is easy to lose track of what is there.<br><br>How might we help a student see what needs eating, and make using it the easy choice?'],
+['Who it is for','A working assumption, not research findings: Jordan, a student who shares a fridge with two roommates and cooks on a budget.<br><br>Jordan forgets dates, sometimes buys doubles and decides dinner late. The app has to be quick to update and useful right away.'],
+['Goals','1. Show what to use first at a glance.<br>2. Make adding food quick.<br>3. Turn leftovers into a meal idea.<br>4. Avoid buying what is already at home.<br>5. Encourage without guilt.'],
+['Principles','<b>Food first.</b> Photos lead and text supports them.<br><br><b>One main action.</b> Each screen has a single primary button.<br><br><b>No blame.</b> Throwing food out asks what happened, so the next shop can go better.<br><br><b>Shared by default.</b> The shopping list is built for roommates.'],
+['Structure','Five tabs: Home, Fridge, Cook, Shop and You.<br><br><b>Core loop:</b> add groceries → see what to eat soon → cook it → track what was saved.'+pics(6,14,21)],
+['Getting started','Setup asks for a name, household, foods to avoid and a reminder time. Each question has its own screen to keep the choices short.'+pics(1,3,4)],
+['Adding food','Three ways in: scan a receipt, type it, or add from the shopping list. Scanned items are shown for checking before they are saved, because receipts can be read wrongly.'+pics(8,9,10)],
+['My fridge','Items are sorted by how soon they need using. An item page keeps the date and one next step: find a recipe.'+pics(7,16,17)],
+['Cooking','Recipes start from food already owned. The ingredient list marks what is missing, and cooking is split into three short steps.'+pics(23,24,25)],
+['Shopping together','Roommates share one list. A duplicate check warns when something is already in the fridge.'+pics(29,31,32)],
+['Progress','A monthly view shows food used in time, estimated savings and what got thrown out. The figures are samples; a real version would need prices from receipts.'+pics(33,34,35)],
+['Exploration','I gave reference screens built on overhead food photography, tall cards, side categories and frosted panels.<br><br><b>First pass:</b> the layout with placeholder plates. It felt flat and the glass read as grey boxes.<br><br><b>Second pass:</b> real photos, round plates on the home card and glass over imagery. Text was then checked for wrapping and overlap.'],
+['Visual system','<b>Light screens</b> for browsing home, so dark cards and food stand out.<br><br><b>Dark glass screens</b> for focused tasks such as forms, recipes and progress.<br><br><b>Type:</b> Inter in Light, Regular and Medium.<br><br><b>Parts:</b> photo card, round plate, glass panel, black button and floating tab bar.'],
+['Accessibility','Large buttons and dark overlays help text read over photos. Still to check: contrast over bright areas of images, small tab labels, screen reader text and larger font sizes. Expiry should also be written in words, never shown by colour alone.'],
+['What to test next','Ask five students to add a receipt, find what needs eating and start a recipe.<br><br>Watch where they hesitate, and ask how often they would realistically update the app. Testing has not been done yet.'],
+['Next steps','Editing dates in one tap, reminders tied to real expiry dates, empty and error states, and recipe filters based on diet answers.'],
+['Photo credits','Unsplash: Z Grills Australia, Brooke Lark, Michele Blackwell, Chad Montano, Megan Bucknall, Paul Torres and Vincent Yap.']];
 $('n').textContent=P.length;
-$('work').innerHTML=['Saaya','Frizzante','Hammer Skateboard','Co-operators onboarding'].map(n=>{const i=P.findIndex(p=>p[0]===n),p=P[i];return `<button class="c" data-i="${i}"><span><b style="font-weight:400">${p[0]}</b><em style="font-style:normal">${p[1]}</em></span><img src="${u(p[3][0])}" alt="${p[0]}"></button>`}).join('');
+$('work').innerHTML=['Saaya','Shelf','Frizzante','Hammer Skateboard'].map(n=>{const i=P.findIndex(p=>p[0]===n),p=P[i];return `<button class="c" data-i="${i}"><span><b style="font-weight:400">${p[0]}</b><em style="font-style:normal">${p[1]}</em></span><img src="${u(p[3][0])}" alt="${p[0]}"></button>`}).join('');
 $('index').insertAdjacentHTML('beforeend',P.map((p,i)=>`<button class="r" data-i="${i}"><span>${p[0]}</span><span>${p[1]}</span><span>${p[2]}</span><span>↗</span></button>`).join(''));
 const slug=p=>'p-'+p[0].toLowerCase().replace(/[^a-z]+/g,'-');
 const menu=o=>{B.classList.toggle('o',o);m.setAttribute('aria-expanded',o)};
 const route=()=>{const p=P.find(p=>slug(p)===location.hash.slice(1));B.classList.toggle('case',!!p);menu(false);if(!p){const t=location.hash&&document.querySelector(location.hash);if(t)t.scrollIntoView();return}
-const c=CS[p[0]];d.innerHTML=`<a class="back" href="#work">Back to work</a><h2>${p[0]}</h2><p class="lede">${p[2]}</p>`+(c?`<p class="meta">${c[0]}${c[1]?'<br>'+c[1]:''}${p[1]?'<br>'+p[1]:''}</p>`:'')+`<img src="${u(p[3][0])}" alt="${p[0]}">`+(p[0]==='Saaya'?gallery():'')+(c?c.slice(2).map(s=>`<section><h3>${s[0]}</h3><p>${s[1]}</p></section>`).join(''):'')+p[3].slice(1).map(f=>`<img src="${u(f)}" alt="${p[0]}">`).join('');scrollTo({top:0,behavior:'instant'})};
+const c=CS[p[0]];d.innerHTML=`<a class="back" href="#work">Back to work</a><h2>${p[0]}</h2><p class="lede">${p[2]}</p>`+(c?`<p class="meta">${c[0]}${c[1]?'<br>'+c[1]:''}${p[1]?'<br>'+p[1]:''}</p>`:'')+`<img src="${u(p[3][0])}" alt="${p[0]}">`+(p[0]==='Saaya'?gallery():p[0]==='Shelf'?shelfGallery():'')+(c?c.slice(2).map(s=>`<section><h3>${s[0]}</h3><p>${s[1]}</p></section>`).join(''):'')+p[3].slice(1).map(f=>`<img src="${u(f)}" alt="${p[0]}">`).join('');scrollTo({top:0,behavior:'instant'})};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)location.hash=slug(P[c.dataset.i])});
 m.onclick=()=>menu(!B.classList.contains('o'));
 $('menu').onclick=()=>menu(false);
