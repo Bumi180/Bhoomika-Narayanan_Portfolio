@@ -52,13 +52,6 @@ body.case #d{display:block}body.case .hero,body.case #work,body.case #index{disp
 .back{text-decoration:underline}
 @media(max-width:720px){#d section{grid-template-columns:1fr}h1{font-size:14vw;white-space:normal;line-height:1;padding-top:44px}.mid{grid-template-columns:1fr;gap:20px}.c,.c:nth-child(even){grid-column:1/-1;margin:0}#work{gap:40px}.r{grid-template-columns:1fr auto}.r span:nth-child(3),.r span:nth-child(4){display:none}#m{top:auto;bottom:70px}body.s #m{top:8px;bottom:auto}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-.scene{position:relative;aspect-ratio:4/3;overflow:hidden;cursor:pointer;background:radial-gradient(90% 80% at 75% 15%,#6a4a5c,transparent 70%),linear-gradient(160deg,#2a2029,#08080a)}
-.scene:after{content:"";position:absolute;left:0;right:0;bottom:0;height:17%;background:linear-gradient(#2b2326,#0d0b0c);border-top:1px solid #ffffff30}
-.ph{position:relative;aspect-ratio:390/844;background:#08080a;border:5px solid #17171a;border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px #ffffff35,24px 30px 50px #000b}
-.ph iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.scene .ph{position:absolute;bottom:9%;width:23%;z-index:1;pointer-events:none}
-.stage{background:radial-gradient(70% 60% at 50% 20%,#4a3044,#08080a);color:#fff;padding:48px 16px;margin-bottom:24px;text-align:center}
-.stage .ph{width:min(330px,80vw);margin:0 auto 16px}
 .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:24px;padding:32px;background:#0c0b0e;margin-bottom:24px}
 </style>
 </head>
@@ -68,7 +61,7 @@ body.case #d{display:block}body.case .hero,body.case #work,body.case #index{disp
 <nav class="top"><a href="#contact">Contact</a><a href="CV_Bhoomika_Narayanan.pdf" target="_blank">Resume</a></nav>
 <div class="mid big"><p><a href="#index"><span style="--d:.5s">projects<sup id="n"></sup></span></a></p>
 <div><p><span style="--d:.6s">multidisciplinary designer</span></p><p><span style="--d:.7s">rooted in culture and colour</span></p><p><span style="--d:.8s">currently in toronto</span></p><p><span style="--d:.9s">studying gbda at waterloo</span></p></div></div>
-<div class="foot"><span>BN</span><span>Art direction at Vicaram Studio</span><span id="t"></span></div>
+<div class="foot"><span>BN</span><span id="t"></span></div>
 </header>
 <button id="m" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
 <div id="menu"><a href="#work">Work</a><a href="#index">Index</a><a href="#contact">Contact</a><a href="https://www.instagram.com/b_mi.art/" target="_blank" rel="noopener">Art</a></div>
@@ -93,7 +86,7 @@ const P=[
 ['Tea and Ayurveda pages','','Web page layouts.',['Tea Basics.png','Ayurveda.png']]];
 // case studies: [type, tools, [heading, text]...]
 const CS={
-'Saaya':['Concept app','Figma',['Overview','Saaya means shade. A calm app for meditation, breathing, walking and yoga. All data shown is sample data.'],['The flow','31 screens: onboarding, home, mood check, four activities, weekly and monthly progress, and settings.'],['Look and feel','Glossy black, jewel-toned gradients, white pill buttons and light Inter type. One colour per activity on home.'],['Try it','<a class="back" href="https://www.figma.com/proto/NTYZNcCtP7jeyvVfdwVo8f?node-id=3-1025&starting-point-node-id=3-1025" target="_blank" rel="noopener">Open the clickable prototype</a>']],
+'Saaya':['Concept app','Figma',['Overview','Saaya means shade. A calm app for meditation, breathing, walking and yoga. All data shown is sample data.'],['The flow','31 screens: onboarding, home, mood check, four activities, weekly and monthly progress, and settings.'],['Look and feel','Glossy black, jewel-toned gradients, white pill buttons and light Inter type. One colour per activity on home.']],
 'BRU Coffee':['School project: identity, packaging, web and retail','',['Overview','A rebrand of BRU instant coffee, rooted in the Tamil filter coffee ritual I grew up around.'],['The problem','BRU sat in a far corner at $10.99 while Nescafé held the centre at $5.99. People recognise the design but cannot find it.'],['Exploration','I sketched loops, flowers and letters until the Kolam, a South Indian threshold drawing, became a mark shaped like a chicory flower.'],['The system','The BRU Kit packs a brass filter, davara and tumbler with coffee. Add, pour, wait runs across social, web and store.']],
 'Mithai Chills':['Brand identity and packaging','',['Overview','Indian sweet shop flavours, served cold: jalebi, pistachio, rose milk and saffron.'],['Exploration','Four logo directions drawn by hand. The soft-serve swirl in a cup won.'],['The system','Hot pink, orange and teal across tubs, carrier box, cups, bags and napkins.']],
 'Vicaram Studio':['Art direction and illustration','Adobe Fresco',['Overview','A collaborative project retelling Hindu sacred stories for contemporary audiences.'],['My role','I advise on colour palettes, themes and art direction, and illustrate for video and audiobook content in production.'],['Where it is','Live as an audio podcast on Spotify, with a YouTube channel on the way.']],
@@ -102,17 +95,40 @@ const CS={
 'Co-operators onboarding':['UX/UI design jam','Figma',['Overview','A sprint ending in a three-minute pitch.'],['The problem','New home and auto clients did not get a consistent, timely or complete welcome.'],['The solution','The first 48 hours: a welcome email, two-factor sign-in, a 60 second walkthrough and a chatbot, each with measurable indicators.']],
 'Student budgeting app':['UI/UX exercise','',['Overview','For students budgeting on OSAP, family money and part-time pay.'],['Process','Eight rushed ideas, then a storyboard of three problems and fixes.'],['Screens','Know what is yours, make your money last, plan for the unexpected.']]};
 const $=i=>document.getElementById(i),B=document.body,d=$('d'),m=$('m');
-const K='NTYZNcCtP7jeyvVfdwVo8f';
-const ph=(id,style='')=>`<div class="ph" style="${style}"><iframe loading="lazy" title="Saaya screen" allowfullscreen src="https://embed.figma.com/proto/${K}?node-id=${id}&starting-point-node-id=${id}&scaling=contain&footer=false&hotspot-hints=false&hide-ui=1&embed-host=portfolio"></iframe></div>`;
-const scene=()=>`<div class="scene">${ph('3-1032','left:11%;transform:rotate(-7deg)')}${ph('3-1029','left:38%;width:26%;bottom:12%')}${ph('3-1038','left:68%;transform:rotate(7deg)')}</div>`;
-const live=()=>`<div class="stage">${ph('3-1025')}<p>Tap through it. This is the live Figma prototype.</p></div><div class="shots">${['3-1029','3-1032','3-1038','3-1043','3-1053'].map(i=>ph(i)).join('')}</div>`;
+const u=f=>f.startsWith('data:')?f:encodeURI(f);
+P[0][3]=['saaya-cover.jpg'];
+const shot=n=>'saaya-'+String(n).padStart(2,'0')+'.jpg';
+const gallery=()=>'<p style="text-align:center;margin:32px 0;font-size:24px"><a class="back" target="_blank" rel="noopener" href="https://www.figma.com/proto/NTYZNcCtP7jeyvVfdwVo8f?node-id=3-1025&starting-point-node-id=3-1025">Click here to view prototype ↗</a></p><div class="shots">'+Array.from({length:31},(_,i)=>`<img style="background:none;margin:0" alt="Saaya screen ${i+1}" src="${shot(i+1)}" loading="lazy">`).join('')+'</div>';
+const row=(...ids)=>ids.map(i=>`<img alt="Saaya screen" src="${shot(i)}" style="display:inline-block;width:31%;margin:20px 1% 0 0;background:none">`).join('');
+const sw=(c,n)=>`<span style="display:inline-block;width:30%;margin:12px 2% 0 0;font-size:14px"><span style="display:block;height:72px;border-radius:14px;background:${c};border:1px solid #8886"></span>${n}</span>`;
+CS.Saaya=['Self-initiated concept app · all data is sample data','Figma',
+['Overview','Saaya means shade. It is a mobile concept that brings meditation, breathing, walking and yoga into one quiet place for students.<br><br>Scope: 31 screens, a clickable prototype and a small visual system.'],
+['The challenge','Student days are full and broken into small gaps. Calm has to fit into those gaps.<br><br>How might we help a busy student take a short break without it feeling like one more task?'],
+['Who it is for','A working assumption, not research findings: Anika, a student balancing classes and a job.<br><br>She has a few minutes at a time. She wants to feel better, not be graded. She may not know which activity she needs.'],
+['Goals','1. Start an activity in a few taps.<br>2. Offer short options.<br>3. Show progress without streak pressure.<br>4. Look calm, and still feel current.'],
+['Principles','<b>One thing per screen.</b> One headline, one main button.<br><br><b>Choice without overload.</b> Four activities, short lists.<br><br><b>Gentle language.</b> “No wrong answer” instead of scores.<br><br><b>Safety first.</b> Breathing screens say to stop if you feel dizzy.'],
+['Structure','<b>Onboarding:</b> welcome → goal → time → reminder<br><br><b>Home:</b> meditate, breathe, walk, yoga, mood check<br><br><b>Tabs:</b> Home, Week, You'+row(1,5)],
+['Onboarding','Three short questions about goal, available time and reminder. They are written as plain questions, so setup feels like a conversation. In this prototype the answers are not yet used to personalise home.'+row(2,3,4)],
+['Home','Each activity has its own jewel colour, so it can be found by colour before reading. The mood check sits last in a neutral card: helpful when unsure, never required.'],
+['Mood check','Four words: restless, tired, stiff, okay. Each leads somewhere: breathing, meditation, yoga or a walk. This turns a feeling into a next step.'+row(6)],
+['Meditation','Library → session detail → playing → paused → done. Pausing is its own calm screen, so stopping does not read as failing.'+row(8,9,10)],
+['Breathing','Choose a rhythm, then inhale, hold and exhale. Large rings give one focal point and the count sits in the centre. In a built version the rings would grow and shrink with the breath.'+row(14,15,16)],
+['Walking','Pick a length, start, pause and review. Distance is the largest number, with time, steps and pace kept secondary. The prompt “Look up now and then” keeps attention off the phone.'+row(19,20,22)],
+['Yoga','A flow lists its poses before starting, so there are no surprises. Each pose has one instruction and a position marker such as 1 / 3.'+row(25,26,27)],
+['Progress','Minutes per day in a simple bar chart, plus a monthly breakdown by activity. There are no streaks or red warnings, so a quiet day is just a shorter bar.'+row(29,30,31)],
+['Exploration','<b>1. Muted sage and serif.</b> Calm, but flat.<br><br><b>2. Dark, photo-led home rituals.</b> Rich, but it drifted from health and wellness.<br><br><b>3. Warm light minimal.</b> Clear structure, the right four activities.<br><br><b>4. Glossy black.</b> Kept the structure, added depth and colour. This is the final direction.'],
+['Colour','Near-black keeps attention on one element. Colour marks the activity.<br>'+sw('#08080a','Night')+sw('#48806c','Meditate')+sw('#a07a5a','Breathe')+sw('#a05468','Walk')+sw('#705e9c','Yoga')+sw('#ffffff','Action')],
+['Type and components','Inter in three weights: Light for headlines and numbers, Regular for guidance, Medium for actions.<br><br>Repeated parts: white pill button, glass card, round back button, tab bar and breathing rings. Corners are generously rounded.'],
+['Accessibility','White on near-black gives strong contrast. Main buttons are 58px tall. Still to check: small faded text, contrast on the coloured cards, screen reader labels and reduced motion.'],
+['What to test next','Ask five students to start a breathing session, find their weekly minutes and choose an activity when feeling tired.<br><br>Watch for hesitation, and ask whether the dark style feels calm or heavy. Testing has not been done yet.'],
+['Next steps','Real motion for the breathing rings, audio guidance, onboarding that shapes home, empty states, and a light mode.']];
 $('n').textContent=P.length;
-$('work').innerHTML=P.slice(0,6).map((p,i)=>i===0?`<div class="c" data-i="0" tabindex="0"><span><b style="font-weight:400">${p[0]}</b><em style="font-style:normal">${p[1]}</em></span>${scene()}</div>`:`<button class="c" data-i="${i}"><span><b style="font-weight:400">${p[0]}</b><em style="font-style:normal">${p[1]}</em></span><img src="${encodeURI(p[3][0])}" alt="${p[0]}" loading="lazy"></button>`).join('');
+$('work').innerHTML=['Saaya','Frizzante','BRU Coffee','Co-operators onboarding'].map(n=>{const i=P.findIndex(p=>p[0]===n),p=P[i];return `<button class="c" data-i="${i}"><span><b style="font-weight:400">${p[0]}</b><em style="font-style:normal">${p[1]}</em></span><img src="${u(p[3][0])}" alt="${p[0]}"></button>`}).join('');
 $('index').insertAdjacentHTML('beforeend',P.map((p,i)=>`<button class="r" data-i="${i}"><span>${p[0]}</span><span>${p[1]}</span><span>${p[2]}</span><span>↗</span></button>`).join(''));
 const slug=p=>'p-'+p[0].toLowerCase().replace(/[^a-z]+/g,'-');
 const menu=o=>{B.classList.toggle('o',o);m.setAttribute('aria-expanded',o)};
 const route=()=>{const p=P.find(p=>slug(p)===location.hash.slice(1));B.classList.toggle('case',!!p);menu(false);if(!p){const t=location.hash&&document.querySelector(location.hash);if(t)t.scrollIntoView();return}
-const c=CS[p[0]];d.innerHTML=`<a class="back" href="#work">Back to work</a><h2>${p[0]}</h2><p class="lede">${p[2]}</p>`+(c?`<p class="meta">${c[0]}${c[1]?'<br>'+c[1]:''}${p[1]?'<br>'+p[1]:''}</p>`:'')+(p[0]==='Saaya'?live():`<img src="${encodeURI(p[3][0])}" alt="${p[0]}">`)+(c?c.slice(2).map(s=>`<section><h3>${s[0]}</h3><p>${s[1]}</p></section>`).join(''):'')+p[3].slice(1).map(f=>`<img src="${encodeURI(f)}" alt="${p[0]}">`).join('');scrollTo({top:0,behavior:'instant'})};
+const c=CS[p[0]];d.innerHTML=`<a class="back" href="#work">Back to work</a><h2>${p[0]}</h2><p class="lede">${p[2]}</p>`+(c?`<p class="meta">${c[0]}${c[1]?'<br>'+c[1]:''}${p[1]?'<br>'+p[1]:''}</p>`:'')+`<img src="${u(p[3][0])}" alt="${p[0]}">`+(p[0]==='Saaya'?gallery():'')+(c?c.slice(2).map(s=>`<section><h3>${s[0]}</h3><p>${s[1]}</p></section>`).join(''):'')+p[3].slice(1).map(f=>`<img src="${u(f)}" alt="${p[0]}">`).join('');scrollTo({top:0,behavior:'instant'})};
 document.addEventListener('click',e=>{const c=e.target.closest('[data-i]');if(c)location.hash=slug(P[c.dataset.i])});
 m.onclick=()=>menu(!B.classList.contains('o'));
 $('menu').onclick=()=>menu(false);
