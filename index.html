@@ -123,7 +123,7 @@ CS.Saaya=['Self-initiated concept app · all data is sample data','Figma',
 ['What to test next','Ask five students to start a breathing session, find their weekly minutes and choose an activity when feeling tired.<br><br>Watch for hesitation, and ask whether the dark style feels calm or heavy. Testing has not been done yet.'],
 ['Next steps','Real motion for the breathing rings, audio guidance, onboarding that shapes home, empty states, and a light mode.']];
 $('n').textContent=P.length;
-$('work').innerHTML=['Saaya','Frizzante','BRU Coffee','Co-operators onboarding'].map(n=>{const i=P.findIndex(p=>p[0]===n),p=P[i];return `<button class="c" data-i="${i}"><span><b style="font-weight:400">${p[0]}</b><em style="font-style:normal">${p[1]}</em></span><img src="${u(p[3][0])}" alt="${p[0]}"></button>`}).join('');
+$('work').innerHTML=['Saaya','Frizzante','Hammer Skateboard','Co-operators onboarding'].map(n=>{const i=P.findIndex(p=>p[0]===n),p=P[i];return `<button class="c" data-i="${i}"><span><b style="font-weight:400">${p[0]}</b><em style="font-style:normal">${p[1]}</em></span><img src="${u(p[3][0])}" alt="${p[0]}"></button>`}).join('');
 $('index').insertAdjacentHTML('beforeend',P.map((p,i)=>`<button class="r" data-i="${i}"><span>${p[0]}</span><span>${p[1]}</span><span>${p[2]}</span><span>↗</span></button>`).join(''));
 const slug=p=>'p-'+p[0].toLowerCase().replace(/[^a-z]+/g,'-');
 const menu=o=>{B.classList.toggle('o',o);m.setAttribute('aria-expanded',o)};
